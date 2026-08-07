@@ -3,19 +3,24 @@ import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { FontLoader } from 'three/addons/loaders/FontLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
+function init_src(width, height, elem) {
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+
+    const renderer = new THREE.WebGLRenderer();
+    renderer.setSize(width, height);
+    elem.appendChild(renderer.domElement);
+    return [scene, renderer, camera];
+}
+
 let render_cube = () => {
     const renderer_elem = document.getElementById("renderer");
     const renderer_width = renderer_elem.clientWidth;
     const renderer_height = renderer_elem.clientHeight;
 
-    // create scene and camera
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, renderer_width / renderer_height, 0.1, 1000);
-
-    // create renderer and add renderer to renderer container
-    const renderer = new THREE.WebGLRenderer();
-    renderer.setSize(renderer_width, renderer_height);
-    renderer_elem.appendChild(renderer.domElement);
+    const [scene, renderer, camera] = init_src(renderer_width, renderer_height, renderer_elem);
+    camera.position.z = 3;
 
     // for the cube geometry and mesh
     const geometry = new THREE.BoxGeometry(1, 1, 1);
@@ -24,7 +29,6 @@ let render_cube = () => {
 
     // add to scene and adjust camera
     scene.add(cube);
-    camera.position.z = 5;
 
     function animate(time) {
         cube.rotation.x = time / 500;
@@ -44,14 +48,8 @@ let render_text = async () => {
     const text_width = text_elem.clientWidth;
     const text_height = text_elem.clientHeight;
 
-    // create scene and camera
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, text_width / text_height, 0.1, 1000);
-
-    // create renderer and add to text container
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(text_width, text_height);
-    text_elem.appendChild(renderer.domElement);
+    const [scene, renderer, camera] = init_src(text_width, text_height, text_elem);
+    camera.position.z = 50;
 
     // load font and form text geom
     const loader = new FontLoader();
@@ -71,7 +69,6 @@ let render_text = async () => {
     const textMesh = new THREE.Mesh(textGeo, material);
     scene.add(textMesh);
 
-    camera.position.z = 100;
 
 
 
@@ -89,14 +86,8 @@ let render_lines = () => {
     const line_width = line_elem.clientWidth;
     const line_height = line_elem.clientHeight;
 
-    // create scene and camera
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, line_width / line_height, 0.1, 1000);
-
-    // create renderer and add to line container
-    const renderer = new THREE.WebGLRenderer();
-    renderer.setSize(line_width, line_height);
-    line_elem.appendChild(renderer.domElement);
+    const [scene, renderer, camera] = init_src(line_width, line_height, line_elem);
+    camera.position.z = 100;
 
     // create a simple line
     const material = new THREE.LineBasicMaterial({ color: 0x00aaaa });
@@ -123,7 +114,6 @@ let render_lines = () => {
     line2.computeLineDistances(); // need this line to make the line dashed
     scene.add(line2);
 
-    camera.position.z = 100;
 
     function animate() {
         requestAnimationFrame(animate);
@@ -139,15 +129,8 @@ let render_model = async () => {
     const elem_width = model_elem.clientWidth;
     const elem_height = model_elem.clientHeight;
 
-    // create scene and camera
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, elem_width / elem_height, 0.1, 1000);
-    camera.position.z = 5;
-
-    // create renderer and add to model container
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(elem_width, elem_height);
-    model_elem.appendChild(renderer.domElement);
+    const [scene, renderer, camera] = init_src(elem_width, elem_height, model_elem);
+    camera.position.z = 3;
 
     // load the model
     const model_loader = new GLTFLoader();
