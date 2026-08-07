@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 let render_cube = () => {
     const renderer_elem = document.getElementById("renderer");
@@ -132,3 +133,32 @@ let render_lines = () => {
 }
 
 render_lines()
+
+let render_model = async () => {
+    const model_elem = document.getElementById("model");
+    const elem_width = model_elem.clientWidth;
+    const elem_height = model_elem.clientHeight;
+
+    // create scene and camera
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, elem_width / elem_height, 0.1, 1000);
+    camera.position.z = 5;
+
+    // create renderer and add to model container
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(elem_width, elem_height);
+    model_elem.appendChild(renderer.domElement);
+
+    // load the model
+    const model_loader = new GLTFLoader();
+    const gltf = await model_loader.loadAsync('models/shiba/scene.gltf');
+    scene.add(gltf.scene);
+
+    function animate() {
+        gltf.scene.rotation.y += 0.01;
+        renderer.render(scene, camera);
+    }
+    renderer.setAnimationLoop(animate);
+}
+
+render_model()

@@ -10,7 +10,8 @@ body {
 
 #renderer,
 #text,
-#line {
+#line,
+#model {
     border: 1px solid #0aa;
     width: 250px;
     height: 250px
