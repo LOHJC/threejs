@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>threejs demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div>
+        <p class="title">renderer</p>
+        <div id="renderer"></div>
+    </div>
+
+    <div>
+        <p class="title">text</p>
+        <div id="text"></div>
+    </div>
+
+    <div>
+        <p class="title">line</p>
+        <div id="line"></div>
+    </div>
+</body>
+
+<!-- if we dont want to npx install we can use this -->
+<!-- <script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+    }
+}
+</script> -->
+<script type="module" src="./main.mjs"></script>
+
+</html>

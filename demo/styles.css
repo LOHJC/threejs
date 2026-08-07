@@ -1,0 +1,17 @@
+body {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    font-family: sans-serif;
+}
+
+.title {
+    font-weight: bold;
+}
+
+#renderer,
+#text,
+#line {
+    border: 1px solid #0aa;
+    width: 250px;
+    height: 250px
+}

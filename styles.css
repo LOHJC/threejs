@@ -1,12 +1,3 @@
-body {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-}
-
-#renderer,
-#text,
-#line {
-    border: 1px solid #0aa;
-    width: 250px;
-    height: 250px
+* {
+    font-family: sans-serif;
 }
