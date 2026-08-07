@@ -1,10 +1,12 @@
-#renderer {
-    width: 250px;
-    height: 250px
+body {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
 }
 
-#text {
-    border: 1px solid black;
+#renderer,
+#text,
+#line {
+    border: 1px solid #0aa;
     width: 250px;
     height: 250px
 }

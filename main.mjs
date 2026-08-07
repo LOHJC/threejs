@@ -75,11 +75,60 @@ let render_text = async () => {
 
 
     function animate() {
-        requestAnimationFrame(animate);
         textMesh.rotation.y += 0.01; // optional rotation
         renderer.render(scene, camera);
     }
-    animate();
+    renderer.setAnimationLoop(animate);
 }
 
 render_text()
+
+let render_lines = () => {
+    const line_elem = document.getElementById("line");
+    const line_width = line_elem.clientWidth;
+    const line_height = line_elem.clientHeight;
+
+    // create scene and camera
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, line_width / line_height, 0.1, 1000);
+
+    // create renderer and add to line container
+    const renderer = new THREE.WebGLRenderer();
+    renderer.setSize(line_width, line_height);
+    line_elem.appendChild(renderer.domElement);
+
+    // create a simple line
+    const material = new THREE.LineBasicMaterial({ color: 0x00aaaa });
+    const pts = [];
+    pts.push(new THREE.Vector3(-50, 0, 0));
+    pts.push(new THREE.Vector3(50, 0, 0));
+
+    const mat2 = new THREE.LineDashedMaterial({
+        color: 0xaaaa00,
+        scale: 1,
+        gapSize: 5,
+        dashSize: 10
+    });
+    const pts2 = [];
+    pts2.push(new THREE.Vector3(0, -50, 0));
+    pts2.push(new THREE.Vector3(0, 50, 0));
+
+    const geometry = new THREE.BufferGeometry().setFromPoints(pts);
+    const line = new THREE.Line(geometry, material);
+    scene.add(line);
+
+    const geometry2 = new THREE.BufferGeometry().setFromPoints(pts2);
+    const line2 = new THREE.Line(geometry2, mat2);
+    line2.computeLineDistances(); // need this line to make the line dashed
+    scene.add(line2);
+
+    camera.position.z = 100;
+
+    function animate() {
+        requestAnimationFrame(animate);
+        renderer.render(scene, camera);
+    }
+    renderer.setAnimationLoop(animate);
+}
+
+render_lines()
