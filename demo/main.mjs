@@ -137,8 +137,8 @@ let render_model = async () => {
     const gltf = await model_loader.loadAsync('models/shiba/scene.gltf');
     scene.add(gltf.scene);
 
-    function animate() {
-        gltf.scene.rotation.y += 0.01;
+    function animate(time) {
+        gltf.scene.rotation.y = time / 500;
         renderer.render(scene, camera);
     }
     renderer.setAnimationLoop(animate);
