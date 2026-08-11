@@ -1,3 +1,9 @@
 * {
     font-family: sans-serif;
 }
+
+#scenegraph {
+    border: 2px solid #eeaaaa;
+    min-width: 500px;
+    min-height: 500px;
+}
