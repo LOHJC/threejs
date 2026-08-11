@@ -1,25 +1,22 @@
 import * as THREE from 'three';
 
 // init the scene, renderer, camera
-const scenegraph_elem = document.getElementById("scenegraph");
-const scenegraph_width = scenegraph_elem.clientWidth;
-const scenegraph_height = scenegraph_elem.clientHeight;
+const canvas = document.getElementById("scenegraph");
 
-function init_src(width, height, elem) {
+function init_src() {
     const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+    const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
 
-    const renderer = new THREE.WebGLRenderer();
-    renderer.setSize(width, height);
-    elem.appendChild(renderer.domElement);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, canvas });
+
     return [scene, renderer, camera];
 }
-const [scene, renderer, camera] = init_src(scenegraph_width, scenegraph_height, scenegraph_elem);
+const [scene, renderer, camera] = init_src();
 
 // set camera to look from top down
 camera.position.set(0, 100, 0);
-camera.position.set(0, 0, 100)
+// camera.position.set(0, 0, 100)
 camera.lookAt(0, 0, 0)
 
 // add light
@@ -70,10 +67,27 @@ earth_orbit.add(moon_orbit)
 scene.add(solar_system);
 
 // render
+function resizeRendererToDisplaySize(renderer) {
+    const canvas = renderer.domElement;
+    const pixelRatio = window.devicePixelRatio;
+    const width = Math.floor(canvas.clientWidth * pixelRatio);
+    const height = Math.floor(canvas.clientHeight * pixelRatio);
+    const needResize = canvas.width !== width || canvas.height !== height;
+    if (needResize) {
+        renderer.setSize(width, height, false);
+    }
+    return needResize;
+}
+
 function animate(time) {
     solar_system.rotation.y = time / 1000;
     earth_orbit.rotation.y = time / 500;
     moon_orbit.rotation.y = time / 250;
+
+    if (resizeRendererToDisplaySize(renderer)) {
+        camera.aspect = renderer.domElement.clientWidth / renderer.domElement.clientHeight;
+        camera.updateProjectionMatrix();
+    }
     renderer.render(scene, camera);
 }
 renderer.setAnimationLoop(animate);
