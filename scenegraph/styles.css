@@ -4,6 +4,8 @@
 
 #scenegraph {
     border: 2px solid #eeaaaa;
-    min-width: 500px;
-    min-height: 500px;
+    min-width: 250px;
+    min-height: 250px;
+    width: 80%;
+    display: block;
 }
