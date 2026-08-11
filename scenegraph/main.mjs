@@ -15,9 +15,20 @@ function init_src() {
 const [scene, renderer, camera] = init_src();
 
 // set camera to look from top down
-camera.position.set(0, 100, 0);
-// camera.position.set(0, 0, 100)
-camera.lookAt(0, 0, 0)
+export function show_2D() {
+    camera.position.set(0, 100, 0);
+    camera.lookAt(0, 0, 0);
+}
+
+export function show_3D() {
+    camera.position.set(0, 0, 100);
+    camera.lookAt(0, 0, 0);
+}
+
+show_2D();
+
+document.getElementById("2d-button").addEventListener("click", show_2D);
+document.getElementById("3d-button").addEventListener("click", show_3D);
 
 // add light
 const light_color = 0xffffff;
