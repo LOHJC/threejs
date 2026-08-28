@@ -6,7 +6,19 @@ const canvas = document.getElementById("scenegraph");
 function init_src() {
     const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+    // const camera = new THREE.PerspectiveCamera(60, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+
+    const aspect = canvas.clientWidth / canvas.clientHeight;
+    const frustumSize = 100; // adjust to zoom in/out
+
+    const camera = new THREE.OrthographicCamera(
+        -frustumSize * aspect / 2,  // left
+        frustumSize * aspect / 2,  // right
+        frustumSize / 2,           // top
+        -frustumSize / 2,           // bottom
+        0.1,                       // near
+        1000                       // far
+    );
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, canvas });
 
@@ -49,14 +61,14 @@ const solar_system = new THREE.Object3D()
 // generate a sun
 const sun_mat = new THREE.MeshPhongMaterial({ emissive: 0xffff00 });
 const sun = new THREE.Mesh(sphere_geom, sun_mat);
-const sun_scale = 20;
+const sun_scale = 15;
 sun.scale.set(sun_scale, sun_scale, sun_scale);
 solar_system.add(sun);
 
 // generate a earth and earth orbit
 const earth_mat = new THREE.MeshPhongMaterial({ color: 0x0055ff, emissive: 0x003399 })
 const earth = new THREE.Mesh(sphere_geom, earth_mat);
-const earth_scale = 10;
+const earth_scale = 7;
 earth.scale.set(earth_scale, earth_scale, earth_scale);
 
 const earth_orbit = new THREE.Object3D()
